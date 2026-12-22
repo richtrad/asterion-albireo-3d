@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albireo — Města Asterionu</title>
+<meta name="description" content="Projdi se po Zlaté promenádě, nahlédni do Lordova paláce a zvedni most nad řekou. Volná procházka 3D modelem Albirea podle Dálav, galerie a model pro Blender.">
+<meta name="theme-color" content="#122e2c"><meta property="og:title" content="Albireo — Města Asterionu">
+<meta property="og:description" content="Město na soutoku Královské a Měsíční řeky v prostorové rekonstrukci podle Dálav.">
+<meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://richtrad.github.io/asterion-albireo-3d/pohledy/107.webp">
+<link rel="preload" href="pohledy/107.webp" as="image"><link rel="icon" href="znak.svg"><link rel="stylesheet" href="styl.css">
+<script src="galerie.js" defer></script><script src="atlas.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="times" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4"/></symbol>
+<symbol id="frame" viewBox="0 0 24 24"><path d="M2 9V2h7M15 2h7v7M2 15v7h7M15 22h7v-7"/></symbol>
+<symbol id="get" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</defs></svg>
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header id="zacatek">
+<div class="landscape"><img src="pohledy/107.webp" alt="Zlatá kopule chrámu Auriona a Sloní věž nad střechami města" id="mainPhoto" fetchpriority="high"></div>
+<nav class="wrap" aria-label="Hlavní navigace">
+<a class="brand" href="#zacatek"><img src="znak.svg" alt="" width="47" height="52"><span>Města<br>Asterionu</span></a>
+<div id="navlinks"><a href="#trasy">Procházka</a><a href="#galerie">Galerie</a><a href="#plan">Plán města</a><a href="#model">Ke stažení</a></div>
+<a class="repo" href="https://github.com/richtrad/asterion-albireo-3d">GitHub <svg><use href="#jump"/></svg></a>
+<button id="burger" aria-controls="navlinks" aria-expanded="false" aria-label="Nabídka"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</nav>
+<div class="hero wrap" id="obsah">
+<div class="rubric"><i></i>Dálavy &nbsp; / &nbsp; 845 k. l.</div>
+<h1>Albireo</h1>
+<p>Na soutoku Královské a Měsíční řeky <br>leží město bílého mramoru.</p>
+<div class="actions">
+<a id="go" class="button gold" href="prochazka.html#m4"><svg><use href="#play"/></svg>Vstoupit do města</a>
+<a class="heroalt" href="#galerie">Prohlédnout galerii<svg><use href="#next"/></svg></a>
+</div>
+<small>Volná 3D procházka <b>·</b> <span class="downloadTotal">přibližně 110 MB</span> <b>·</b> WebGL 2</small>
+</div>
+<div class="wrap film">
+<div class="turns"><button id="prevHero" aria-label="Předchozí panorama"><svg class="flip"><use href="#next"/></svg></button><button id="nextHero" aria-label="Další panorama"><svg><use href="#next"/></svg></button></div>
+<div class="counter"><span id="current">01</span><i></i>05</div>
+<button id="detailPhoto" class="caption"><span id="photoName" aria-live="polite">Chrám Auriona</span><svg><use href="#frame"/></svg></button>
+</div>
+</header>
+<main>
+<section id="trasy" class="wrap">
+<p class="rubric"><i></i>Volná procházka</p>
+<div class="heading"><h2>Kam se vydáš?</h2>
+<p>Zvol si první zastávku. Od ní můžeš pěšky dojít do kterékoli části města nebo se klávesou <kbd>F</kbd> vznést nad střechy.</p></div>
+<div class="routes">
+<a class="route" href="prochazka.html#m4"><img src="pohledy/002.webp" alt="Dvoupodlažní arkády Lordova paláce" loading="lazy"><div><span class="label">Zlatá čtvrť</span><h3>Lordův palác</h3></div><svg><use href="#jump"/></svg></a>
+<a class="route" href="prochazka.html#m195"><img src="pohledy/188.webp" alt="Zvednutá pole Riodenova mostu a jeho dřevěné převody" loading="lazy"><div><span class="label">Na řekách</span><h3>Brány a mosty</h3></div><svg><use href="#jump"/></svg></a>
+<a class="route" href="prochazka.html#m210"><img src="pohledy/204.webp" alt="Volný vstup mezi bílé zdi elfské osady" loading="lazy"><div><span class="label">Východní čtvrť &nbsp; · &nbsp; 852+</span><h3>Elfská diaspora</h3></div><svg><use href="#jump"/></svg></a>
+</div>
+<details id="ovladani"><summary>Jak se pohybovat a ovládat mosty</summary><div class="keygrid">
+<p><kbd>W A S D</kbd> Chůze, se Shiftem běh. Tažením myši nebo prstu se rozhlédneš. <kbd>F</kbd> přepíná mezi chůzí a pohledem z výšky.</p>
+<p><kbd>R</kbd> Přesun k dalšímu mostu. Z pevného pole jej zvedneš nebo spustíš klávesou <kbd>X</kbd>. U hlavní brány ovládá <kbd>N</kbd> mříž a říční řetěz.</p>
+<p><kbd>Y</kbd> Přepnutí mezi rokem 845 a pozdější podobou s kolonií a diasporou. <kbd>8</kbd> prochází diasporu. <kbd>O</kbd> zavede ke kolonii a hradbám.</p>
+<p><kbd>T</kbd> Projížďka po Zlaté promenádě. <kbd>G</kbd> Cesta z přístavu na trh. <kbd>M</kbd> Plán s přesunem kliknutím. <kbd>K</kbd> Volba kvality obrazu.</p></div>
+</details>
+</section>
+<section class="cream" id="galerie"><div class="wrap">
+<p class="rubric"><i></i>Obrazový průvodce</p>
+<div class="heading"><h2>Pohledy na město</h2><label class="search"><svg><use href="#find"/></svg><input id="query" type="search" aria-label="Vyhledat místo v galerii" placeholder="Hledat místo nebo stavbu"></label></div>
+<div id="zones" role="group" aria-label="Oblast města"></div>
+<div class="numbers" id="found" aria-live="polite"></div>
+<div id="photos"></div>
+<div class="more"><button id="more" class="button line">Další pohledy <svg><use href="#next"/></svg></button></div>
+<noscript>Galerie a model potřebují zapnutý JavaScript. <a href="https://github.com/richtrad/asterion-albireo-3d/tree/main/pohledy">Otevřít jednotlivé obrázky.</a></noscript>
+</div></section>
+<section id="plan" class="wrap split">
+<div><p class="rubric"><i></i>Orientace</p><h2>Plán města</h2>
+<p>Najdi přístav, přejdi přes řeku k paláci nebo se vydej do uliček za promenádou. Značky na plánu tě přenesou přímo do procházky.</p>
+<p class="note">Plán je odvozený z modelu. Najdeš na něm i sarindarskou kolonii za západní zdí a elfskou diasporu na východě.</p>
+<a class="textLink" href="model/plan.webp" target="_blank" rel="noopener">Otevřít celý plán <svg><use href="#jump"/></svg></a>
+</div>
+<div id="map"><img src="model/plan.webp" width="1760" height="1260" loading="lazy" alt="Plán Albirea s pěti čtvrtěmi kolem soutoku a s dvojicí pozdějších osad. Sever je nahoře."></div>
+</section>
+<section class="night" id="model"><div class="wrap">
+<p class="rubric"><i></i>Podklady pro autory</p>
+<div class="downloads"><div><h2>Model Albirea</h2>
+<p>Za základ slouží Dálavy a plán na straně 135. Pozdější osady vycházejí z Času temna a Sarindarských výsostných vod. Půdorysy jednotlivých domů, vnitřní vybavení a podoba mechanismů jsou rekonstrukcí.</p>
+<a class="textLink" href="https://github.com/richtrad/asterion-albireo-3d/blob/main/PRAMENY.md">Co dokládají moduly <svg><use href="#jump"/></svg></a></div>
+<div class="files">
+<a href="https://github.com/richtrad/asterion-albireo-3d/releases/latest/download/Albireo.blend"><div>Model pro Blender<small>.blend &nbsp; / &nbsp; Blender 4.5 LTS</small></div><svg><use href="#get"/></svg></a>
+<a href="https://github.com/richtrad/asterion-albireo-3d/releases/latest/download/Albireo.html"><div>Procházka bez připojení<small>.html &nbsp; / &nbsp; Ulož soubor a otevři ho v prohlížeči</small></div><svg><use href="#get"/></svg></a>
+<a href="https://github.com/richtrad/asterion-albireo-3d"><div>Repozitář<small>Model v prohlížeči, rendery a dokumentace</small></div><svg><use href="#jump"/></svg></a>
+</div>
+</div>
+<footer><a href="#zacatek" class="brand"><img src="znak.svg" alt="" width="43" height="49"><span>Města<br>Asterionu</span></a>
+<div class="sisters"><span>Další města</span><a href="https://richtrad.github.io/asterion-erin-3d/">Erin <svg><use href="#jump"/></svg></a><a href="https://richtrad.github.io/asterion-rilond-3d/">Rilond <svg><use href="#jump"/></svg></a></div>
+<a href="#zacatek">Zpět nahoru ↑</a>
+</footer></div></section></main>
+<dialog id="viewer" aria-labelledby="pictureTitle">
+<div class="toolbar"><span id="numeral"></span><a href="#" id="whole" target="_blank" rel="noopener">Plná velikost <svg><use href="#jump"/></svg></a><button aria-label="Zavřít" id="closePhoto"><svg><use href="#times"/></svg></button></div>
+<div class="display">
+<button aria-label="Předchozí snímek" id="backward"><svg class="flip"><use href="#next"/></svg></button>
+<img id="picture" alt="">
+<button aria-label="Další snímek" id="forward"><svg><use href="#next"/></svg></button>
+</div>
+<div class="legend"><div aria-live="polite"><h3 id="pictureTitle"></h3><p id="pictureText"></p></div>
+<a href="prochazka.html" id="enter" class="button gold">Jít na místo <svg><use href="#jump"/></svg></a></div>
+</dialog>
+</body></html>
