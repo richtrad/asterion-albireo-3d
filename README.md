@@ -6,6 +6,14 @@
 
 Albireo na soutoku Královské a Měsíční řeky. Základem je stav města podle *Dálav* v roce 845 k. l. Přepínač **Y** přidává dvě osady doložené od roku 852. Ostatní změny v mladších pramenech nejsou do tohoto přepínače zahrnuty.
 
+## Lidé a krajina
+
+[Osm setkání a šest výhledů](https://richtrad.github.io/asterion-albireo-3d/#lide) nově doplňuje procházku. Klávesa **5** přepíná mezi [obyvateli](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m243), **6** mezi [výhledy za hradbami](https://richtrad.github.io/asterion-albireo-3d/prochazka.html?nadhled=1#m253). V nabídce procházky najdeš všechny zastávky pod názvy *Tváře Albirea* a *Za hradbami*.
+
+- 4 636 postav včetně 153 sedících používá při pohledu zblízka osmnáct podrobných předloh. Jde o statické výjevy. K postavám můžeš přijít ze všech volně přístupných míst.
+- Nové skupiny stromů a keřů, porosty na březích, zoraná pole a vápencové výchozy přecházejí na západě v členitý obzor. Rozložení porostů vychází z volného místa mezi vodou, cestami a zástavbou modelu.
+- Procházka má celkem 257 zastávek. Galerie uchovává i starší podoby města. Snímky 236 až 249 vznikly z této verze modelu.
+
 ## Cesty do Albirea
 
 [Rejstřík míst podle plánu z Dálav](https://richtrad.github.io/asterion-albireo-3d/#domy) je pod plánem města. Vyber rok, otevři rejstřík a klikni na číslo stavby. Najdeš tu i oba výskyty čísla 31. Tajná sídla a místa spojená se zápletkami neprozrazujeme.

@@ -1,9 +1,9 @@
 'use strict';
 const $=s=>document.getElementById(s)
-const zones={all:'Vše',soutok:'Soutok',zlata:'Zlatá',pristav:'Přístavní',vychod:'Východní',vnitrni:'Vnitřní',mala:'Malá',diaspora:'Diaspora',kolonie:'Kolonie',hradby:'Opevnění',mosty:'Mosty',hranice:'Mezi čtvrtěmi'}
+const zones={all:'Vše',ulice:'Lidé',krajina:'Krajina',soutok:'Soutok',zlata:'Zlatá',pristav:'Přístavní',vychod:'Východní',vnitrni:'Vnitřní',mala:'Malá',diaspora:'Diaspora',kolonie:'Kolonie',hradby:'Opevnění',mosty:'Mosty',hranice:'Mezi čtvrtěmi'}
 const catalog=new Map(fotografie.map(f=>[f.id,f]))
 const file=(i,dir='pohledy')=>dir+'/'+String(i).padStart(3,'0')+'.webp'
-const hero=[107,6,2,192,1],picks=[2,188,218,3,207,79,216,232,223,107,230,51,235,60,220,118,224,228,112,192,160,1,16,30,4,19,5,217,149,81]
+const hero=[107,6,2,249,242],picks=[249,236,2,188,238,245,218,3,207,243,216,246,79,232,223,107,230,51,235,60,220,118,224,228,112,192,160,1,16,30,4,19,5,217,149,81]
 let slide=0,zone='all',visible=[],count=0,browse=[],focus=0,pointer=0
 const order=[...new Set([...picks,...fotografie.map(f=>f.id).sort((a,b)=>a-b)])].filter(k=>catalog.has(k))
 const fold=s=>s.toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
@@ -73,6 +73,8 @@ function details(delta){
  $('picture').alt=f.title
  $('picture').src=path
  $('enter').href='prochazka.html#m'+f.go
+ $('lens13').hidden=f.id<236
+ $('lens13').href='prochazka.html?nadhled=1#m'+f.go
  $('whole').href=path
  $('numeral').textContent=zones[f.zone]+'  ·  '+(focus+1)+' / '+browse.length
  $('backward').disabled=$('forward').disabled=browse.length===1

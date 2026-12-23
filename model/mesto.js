@@ -51687,6 +51687,30 @@ surface.onBeforeCompile=shader=>{
     alb=mix(alb,vec3(.312,.226,.139),aa*(.076*hair+.21*baseStain+.13*abrasion));
     grainy=.919+.117*chalk+.46*fine;
     spec=.009;
+  } else if(k==25.){
+    vec2 gridPos=wp.xz+wp.y*vec2(.127,-.381);
+    float soil=.45*grain(gridPos*.0045)+.28*grain(gridPos*.014)+.17*grain(gridPos*.051)+.1*grain(gridPos*.183);
+    float cliff=smoothstep(.609,.82,wp.y*.000539+(1.-aw.y)*.193+soil*.81);
+    vec3 canopy=mix(vec3(.047,.074,.032),vec3(.113,.14,.059),soil);
+    alb=mix(canopy,vec3(.288,.271,.217),cliff);
+    grainy=.74+.48*soil;hOcc=.979;spec=.008;
+  } else if(k==21.){
+    float leafTint=grain(wp.xz*.194+wp.y*.537);
+    grainy=.792+.245*nz+.124*leafTint+.31*fine;
+    spec=.086;
+  } else if(k==22.){
+    float flush=grain(q*7.7+vec2(.26,.061));
+    alb*=vec3(1.+.037*flush,.993,.969);
+    grainy=.962+.054*nz+.285*fine;
+    spec=.135;
+  } else if(k==23.){
+    float strands=grain(q*vec2(383.,37.));
+    grainy=.872+.2*nz+.155*(strands-.5)*(1.-smoothstep(.001,.006,length(fwidth(q))));
+    spec=.169;
+  } else if(k==24.){
+    float thread=grain(q*vec2(325.,181.));
+    grainy=.857+.207*nz+fine+.214*(thread-.5)*(1.-smoothstep(.002,.009,length(fwidth(q))));
+    spec=.043;
   } else if(k==12.){spec=.661;}
   else {grainy*=.902+.131*nz;}
   diffuseColor.rgb=alb*grainy*hOcc;`)
@@ -51711,6 +51735,15 @@ surface.onBeforeCompile=shader=>{
    if(k==12.)outgoingLight+=env*(.069+.118*fr);
    if(k==7.)outgoingLight=mix(outgoingLight,env,.11+.642*fr);
   }
+  if(k==21.){
+   float glow=pow(max(0.,dot(-E,lightDir)),4.);
+   outgoingLight+=alb*vec3(1.13,1.08,.72)*(.045+.54*glow)*(.53+.47*abs(dot(lightDir,N)));
+  }
+  if(k==22.){
+   float rim=clamp(.28-dot(lightDir,N),0.,1.);
+   outgoingLight+=alb*vec3(.148,.057,.032)*rim+vec3(.046,.026,.014)*fr;
+  }
+  if(k==23.||k==24.)outgoingLight+=alb*(.02+.18*fr);
   if(k==17.)outgoingLight+=vec3(2.42,1.061,.281);
   // Reflected skylight falls off under the arcades. Soft contact shading at the
   // wall bases and window reveals, using local dimensions in metres.
@@ -51897,7 +51930,7 @@ for(const [name,h,m,l,r1,r2,z,entries] of D.groups){
    const j=+name.slice(-1);Object.assign(p,{start:mat.clone(),j,bound:center});(name.startsWith('Hřeben')?grilles:chains).push(p)
   }
  }
- batches.push({a,b,c,objs,r1,r2,z,name,main:h===m&&m===l,terrain:!cast||name.startsWith('Podklad • Hradby'),garden:/Dřevina|Oleandr|Pomeranč|Cypřiš|Datlovník|Amfora/.test(name)})
+ batches.push({a,b,c,objs,r1,r2,z,name,main:h===m&&m===l,terrain:!cast||name.startsWith('Podklad • Hradby')||name.startsWith('Listnatý háj'),garden:/Dřevina|Oleandr|Pomeranč|Cypřiš|Datlovník|Amfora/.test(name)})
 }
 const frustum=new Frustum(),pr=new Matrix4()
 let performanceMode=high?2:slow||innerWidth<700?0:/NVIDIA|Radeon RX/.test(gpu)?2:1,vis=0
@@ -52021,8 +52054,9 @@ const lastPos=V(0,0,0),lastAxis=V(0,0,0);let lastMood=null;
 function draw(){
  updateAction()
  const view=cam.getWorldDirection(V(0,0,0)),height=cam.position.y
- cam.fov=mode==='walk'?61:riding?60:50;cam.near=height>750?4:height>110?1.4:height>26?.36:.105;cam.updateProjectionMatrix();cam.updateMatrixWorld()
- town.fog.density=(evening?.00054:.000455)*Math.max(.297,1-height/2480)
+ const subjectLens=index>=243&&!(index<251&&height>11)?D.frontier[index-startFrontier]?.lens:0
+ cam.fov=mode==='walk'?61:riding?60:subjectLens?Math.min(76,Math.atan(Math.max(11.25,18/cam.aspect)/subjectLens)*360/Math.PI):50;cam.near=height>750?4:height>110?1.4:height>26?.36:.105;cam.updateProjectionMatrix();cam.updateMatrixWorld()
+ town.fog.density=(evening?.000324:.000241)*Math.max(.406,1-height/3300)
  ripple.uniforms.mist.value=town.fog.density
  shadow()
  if(reflect&&water&&(!lastRef||lastRef<0||performance.now()-lastRef>(mode==='walk'?196:42)||cam.position.distanceTo(lastPos)>6||lastAxis.dot(view)<.985||lastMood!==evening)){
@@ -52041,6 +52075,7 @@ function draw(){
 }
 function place(i){
  index=(i+shots.length)%shots.length;let s=shots[index]
+ control.minDistance=index>=243&&index<251?1.12:2
  cam.position.copy(cp(s[1]));control.target.copy(cp(s[2]));if(cam.aspect<1&&[0,1,3,4,8,9,10,13].includes(index))cam.position.lerp(control.target,1-Math.min(index===1?1.95:1.26,.96/cam.aspect));control.update();need=reflect=true
 }
 const grid=new Map(),cell=45
@@ -52336,7 +52371,7 @@ function mechanismTime(dt){
 }
 
 const select=$('views'),atlas=$('atlas'),dialogs=[atlas,meta]
-for(const [title,first,last] of [['Od chrámu ke zdi',232,243],['Severní pohled a interiéry',223,232],['Elfská diaspora • od 852',210,223],['Sarindarská kolonie • od 852',startFrontier,startFrontier+13],['Brány a opevnění',startFrontier+13,startFrontier+29],['Zvedací mosty',startFrontier+29,startFrontier+41],['Uličky kolonie',startFrontier+41,210],['Zlatá čtvrť a promenáda',startGold,startFrontier],['Malá čtvrť',startAcademy,startGold],['Vnitřní čtvrť',startInner,startAcademy],['Přístavní čtvrť',startHarbour,startInner],['Východní čtvrť',startEast,startHarbour],['Celé Albireo',0,startEast]]){
+for(const [title,first,last] of [['Tváře Albirea',243,251],['Za hradbami',251,shots.length],['Od chrámu ke zdi',232,243],['Severní pohled a interiéry',223,232],['Elfská diaspora • od 852',210,223],['Sarindarská kolonie • od 852',startFrontier,startFrontier+13],['Brány a opevnění',startFrontier+13,startFrontier+29],['Zvedací mosty',startFrontier+29,startFrontier+41],['Uličky kolonie',startFrontier+41,210],['Zlatá čtvrť a promenáda',startGold,startFrontier],['Malá čtvrť',startAcademy,startGold],['Vnitřní čtvrť',startInner,startAcademy],['Přístavní čtvrť',startHarbour,startInner],['Východní čtvrť',startEast,startHarbour],['Celé Albireo',0,startEast]]){
  const group=document.createElement('optgroup');group.label=title
  for(let i=first;i<last;i++){let a=document.createElement('option');a.textContent=shots[i][0];a.value=String(i);group.appendChild(a)}
  select.appendChild(group)
@@ -52481,7 +52516,7 @@ function text(){
  $('walk').querySelector('span').textContent=mode==='walk'?'Nadhled':'Pěšky'
  $('tour').classList.toggle('on',auto)
  $('tour').querySelector('span').textContent=auto?'Zastavit':'Oblet'
- $('keys').textContent=mode==='walk'?'W A S D pohyb · O kolonie a hradby · R mosty · F nadhled':'Táhnout pro otočení · Kolečko přiblíží · H skryje ovládání'
+ $('keys').textContent=mode==='walk'?'W A S D pohyb · 5 lidé · 6 krajina · F nadhled':'Táhnout pro otočení · Kolečko přiblíží · H skryje ovládání'
  document.body.dataset.mode=mode
 }
 function go(i){
@@ -52507,9 +52542,17 @@ function walkToggle(){
  if(riding){const wasTrade=trading||western;stopRoad();if(wasTrade)return;const p=cam.position,v=cam.getWorldDirection(V(0,0,0));stand(p.x/scale+850,p.z/scale+650,p.x/scale+850+v.x*10,p.z/scale+650+v.z*10);return}
  if(mode==='walk'){
   savedWalk={p:cam.position.clone(),yaw,pitch,index};const p=cam.position.clone(),q=p.clone().addScaledVector(cam.getWorldDirection(V(0,0,0)),64)
+  if(index>=243){
+   const [u,v]=walkers[index],a=W(u,v,0)
+   if(Math.hypot(p.x-a.x,p.z-a.z)<.98){
+    mode='orbit';control.enabled=true;viewMoved=false;place(index);text();return
+   }
+  }
   q.y=0;cam.position.copy(p);cam.position.y=79;control.target.copy(q);mode='orbit';control.enabled=true;control.update();viewMoved=true;need=reflect=true;text()
  }else if(savedWalk&&savedWalk.index===index){
   cam.position.copy(savedWalk.p);yaw=savedWalk.yaw;pitch=savedWalk.pitch;savedWalk=null;control.enabled=false;auto=false;mode='walk';held.clear();pointWalk();text()
+ }else if(index>=243&&index<251&&cam.position.y<11){
+  viewMoved=false;stand(...walkers[index])
  }else if(viewMoved){
   const c=control.target;stand(c.x/scale+850,c.z/scale+650,c.x/scale+850,c.z/scale+613)
  }else stand(...walkers[index])
@@ -52691,6 +52734,8 @@ window.addEventListener('keydown',e=>{
  case 'KeyB':choose(index<startHarbour||index>=startInner-1?startHarbour:index+1);break
  case 'KeyC':choose(index<startInner||index>=startAcademy-1?startInner:index+1);break
   case 'KeyU':choose(index<startAcademy||index>=startGold-1?startAcademy:index+1);break
+  case 'Digit5':choose(index<243||index>=250?243:index+1);break
+  case 'Digit6':choose(index<251||index>=256?251:index+1);break
   case 'Digit0':choose(index<232||index>=242?232:index+1);break
   case 'Digit7':journey(false,true);break
   case 'Digit9':choose(index<223||index>=231?223:index+1);break
@@ -52801,7 +52846,10 @@ function run(now){
    const t=control.target;cam.position.sub(t).applyAxisAngle(V(0,1,0),.079*elapsed).add(t);control.update();need=reflect=true
   }
   if(need||(reflect&&now-lastRef>160)){
-   if(mode==='orbit'&&cam.position.y<1.46){cam.position.y=1.5;cam.lookAt(control.target)}
+   if(mode==='orbit'){
+    const lower=index>=243&&index<251?.76:1.46
+    if(cam.position.y<lower){cam.position.y=lower+.04;cam.lookAt(control.target)}
+   }
    const d=cam.getWorldDirection(V(0,0,0))
    $('needle').style.transform='rotate('+(-Math.atan2(d.x,-d.z)/rad)+'deg)'
    clock.value=now*.001

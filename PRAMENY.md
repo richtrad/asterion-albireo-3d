@@ -31,6 +31,12 @@ Základ představuje stav Albirea k roku 845 k. l. Při prvním otevření proch
 
 **Na západ od hřbitova.** *Dálavy*, s. 12 a 15, situují hřbitov k chrámu a nedokončeným hradbám na západě. Opravené bašty svírají průhled do Tabitského lesa. Přesná šířka mezery, vedení pěšiny, stély, kameníkovo náčiní i vzhled stromů jsou rekonstrukcí. Po vzniku kolonie se ve stejné ose objeví dostavěná hradba. Rok dokončení jednotlivých úseků neznáme. [Dvojice záběrů](https://richtrad.github.io/asterion-albireo-3d/#zapad) využívá stejnou kameru i osvětlení.
 
+## Lidé a krajina
+
+Při rozlišení krajiny na západě a jihu jsme vyšli z popisu okolí Albirea v *Dálavách* (s. 12 a 14) a z polohy hradeb, řek a cest na plánu města (s. 135). K západnímu okraji přiléhá Tabitský les, na jihu se krajina otevírá do Miramské pláně. Vzdálený hřbet Tabitských vrchů, výšky, jednotlivé skály, stromy, břehové porosty a hranice obdělávaných polí jsou autorskou představou. Model neudává nadmořské výšky ani měřitelné vzdálenosti k těmto útvarům.
+
+Pro výjevy z ulic jsme vymodelovali obličeje, ruce, účesy, oděvy s lemy, opasky a předměty, které lidé drží. Rozložení postav má přiblížit měřítko města. Žádné z těchto postav nepřipisujeme jméno z knih. Z počtu umístěných figur ani z rozložení oblečení nelze odvodit skladbu obyvatelstva Albirea.
+
 ## Co jsme doplnili
 
 Čas temna na straně 126 popisuje příchod přibližně pěti set elfů z Mar’Nubu, polohu jejich osady, dvoumetrovou bílou zeď, volný přístup i spolupráci s Univerzitou magie. Pět průchodů podél cest, padesát obytných dvorů, studna, zahrádky a otevřená studovna jsou návrh možného uspořádání. Počet modelových dvorů nelze použít jako údaj o počtu domácností. V Rilondu platí jiná pravidla vstupu.

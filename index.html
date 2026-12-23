@@ -8,8 +8,8 @@
 <meta property="og:description" content="Město na soutoku Královské a Měsíční řeky v prostorové rekonstrukci podle Dálav.">
 <meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <meta property="og:image" content="https://richtrad.github.io/asterion-albireo-3d/pohledy/107.webp">
-<link rel="preload" href="pohledy/107.webp" as="image"><link rel="icon" href="znak.svg"><link rel="stylesheet" href="styl.css">
-<script src="galerie.js" defer></script><script src="atlas.js" defer></script>
+<link rel="preload" href="pohledy/107.webp" as="image"><link rel="icon" href="znak.svg"><link rel="stylesheet" href="styl.css?v=13">
+<script src="galerie.js?v=13" defer></script><script src="atlas.js?v=13" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -36,9 +36,9 @@
 <p>Na soutoku Královské a Měsíční řeky <br>leží město bílého mramoru.</p>
 <div class="actions">
 <a id="go" class="button gold" href="prochazka.html#m4"><svg><use href="#play"/></svg>Vstoupit do města</a>
-<a class="heroalt" href="#galerie">Prohlédnout galerii<svg><use href="#next"/></svg></a>
+<a class="heroalt" href="#lide">Lidé a krajina<svg><use href="#next"/></svg></a>
 </div>
-<small>Volná 3D procházka <b>·</b> <span class="downloadTotal">přibližně 110 MB</span> <b>·</b> WebGL 2</small>
+<small>Volná 3D procházka <b>·</b> <span class="downloadTotal">přibližně 118 MB</span> <b>·</b> WebGL 2</small>
 </div>
 <div class="wrap film">
 <div class="turns"><button id="prevHero" aria-label="Předchozí panorama"><svg class="flip"><use href="#next"/></svg></button><button id="nextHero" aria-label="Další panorama"><svg><use href="#next"/></svg></button></div>
@@ -63,9 +63,25 @@
 <details id="ovladani"><summary>Jak se pohybovat a ovládat mosty</summary><div class="keygrid">
 <p><kbd>W A S D</kbd> Chůze, se Shiftem běh. Tažením myši nebo prstu se rozhlédneš. <kbd>F</kbd> přepíná mezi chůzí a pohledem z výšky.</p>
 <p><kbd>R</kbd> Přesun k dalšímu mostu. Z pevného pole jej zvedneš nebo spustíš klávesou <kbd>X</kbd>. U hlavní brány ovládá <kbd>N</kbd> mříž a říční řetěz.</p>
-<p><kbd>Y</kbd> Přepnutí mezi rokem 845 a pozdější podobou s kolonií a diasporou. <kbd>8</kbd> prochází diasporu. <kbd>O</kbd> zavede k hradbám. <kbd>9</kbd> tě zavede do penzionu a strážnice.</p>
+<p><kbd>Y</kbd> Přepnutí mezi rokem 845 a pozdější podobou s kolonií a diasporou. <kbd>5</kbd> ukáže obyvatele. <kbd>6</kbd> vede za město. <kbd>8</kbd> prochází diasporu. <kbd>O</kbd> zavede k hradbám. <kbd>9</kbd> tě zavede do penzionu a strážnice.</p>
 <p><kbd>T</kbd> Projížďka po Zlaté promenádě. <kbd>G</kbd> Cesta z přístavu na trh. <kbd>7</kbd> Cesta od chrámu ke zdi. <kbd>0</kbd> Zastávky na západě. <kbd>M</kbd> Plán města. <kbd>K</kbd> Volba kvality obrazu.</p></div>
 </details>
+</section>
+<section id="lide" class="wrap">
+<p class="rubric"><i></i>Lidé a krajina &nbsp; / &nbsp; 14 zastavení</p>
+<div class="heading"><h2>Z ulic do polí</h2>
+<p>Začni ve stínu modré stříšky nebo se podívej z výšky na kopce za městem. Klávesou <kbd>5</kbd> se přesuneš k dalším lidem, <kbd>6</kbd> tě zavede za hradby.</p></div>
+<div class="paths13">
+<a href="prochazka.html#m243">
+<figure><img src="pohledy/236.webp" alt="Postava na zápraží penzionu U Modrého stínu" loading="lazy" width="2400" height="1500"><span class="launch"><svg><use href="#jump"/></svg></span></figure>
+<span class="label">Osm setkání &nbsp; · &nbsp; pěšky</span><h3>Tváře Albirea</h3>
+<p class="trail">U penzionu si všimni lemu na oděvu. Od univerzity zamiř k vodě a hledej kolemjdoucího s knihou u Montarova mostu.</p></a>
+<a href="prochazka.html?nadhled=1#m253">
+<figure><img src="pohledy/246.webp" alt="Výhled k Tabitským vrchům za městem" loading="lazy" width="2400" height="1500"><span class="launch"><svg><use href="#jump"/></svg></span></figure>
+<span class="label">Šest výhledů &nbsp; · &nbsp; z výšky</span><h3>Za hradbami</h3>
+<p class="trail">Porovnej zalesněný západ s otevřenou Miramskou plání. Klávesou <kbd>F</kbd> sestoupíš na cestu a můžeš se vrátit do města.</p></a>
+</div>
+<p class="note13">Obyvatelé pózují jako na fotografii. Jejich tváře, oděvy a přesnou podobu krajiny jsme pro rekonstrukci navrhli. <a href="https://github.com/richtrad/asterion-albireo-3d/blob/main/PRAMENY.md#lidé-a-krajina"><u>Co říkají prameny</u></a></p>
 </section>
 <section id="zapad" class="sunset">
  <div class="wrap chronicle">
@@ -193,6 +209,6 @@
 <button aria-label="Další snímek" id="forward"><svg><use href="#next"/></svg></button>
 </div>
 <div class="legend"><div aria-live="polite"><h3 id="pictureTitle"></h3><p id="pictureText"></p></div>
-<a href="prochazka.html" id="enter" class="button gold">Jít na místo <svg><use href="#jump"/></svg></a></div>
+<div class="go13"><a id="lens13" href="prochazka.html?nadhled=1" class="textLink" hidden>Z pohledu kamery <svg><use href="#frame"/></svg></a><a href="prochazka.html" id="enter" class="button gold">Jít na místo <svg><use href="#jump"/></svg></a></div></div>
 </dialog>
 </body></html>
