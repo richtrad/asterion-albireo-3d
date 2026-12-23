@@ -29,6 +29,8 @@ Základ představuje stav Albirea k roku 845 k. l. Při prvním otevření proch
 
 **Pohled od severu.** Podle polohy sedmnácti orientačních bodů, mezi nimi mostů, bran a rohů hradeb, jsme v modelu nastavili rovnoběžné promítání se sklonem 23,75° a odklonem přibližně 5° od severojižní osy. Střední kvadratická odchylka těchto bodů je 47 obrazových bodů při šířce předlohy přepočtené na 1 500 bodů. Výšky jsme nechali v měřítku ulice. Veduta kreslí hlavní stavby nápadně vysoké. V galerii je vlastní render vyrobený v Blenderu.
 
+**Na západ od hřbitova.** *Dálavy*, s. 12 a 15, situují hřbitov k chrámu a nedokončeným hradbám na západě. Opravené bašty svírají průhled do Tabitského lesa. Přesná šířka mezery, vedení pěšiny, stély, kameníkovo náčiní i vzhled stromů jsou rekonstrukcí. Po vzniku kolonie se ve stejné ose objeví dostavěná hradba. Rok dokončení jednotlivých úseků neznáme. [Dvojice záběrů](https://richtrad.github.io/asterion-albireo-3d/#zapad) využívá stejnou kameru i osvětlení.
+
 ## Co jsme doplnili
 
 Čas temna na straně 126 popisuje příchod přibližně pěti set elfů z Mar’Nubu, polohu jejich osady, dvoumetrovou bílou zeď, volný přístup i spolupráci s Univerzitou magie. Pět průchodů podél cest, padesát obytných dvorů, studna, zahrádky a otevřená studovna jsou návrh možného uspořádání. Počet modelových dvorů nelze použít jako údaj o počtu domácností. V Rilondu platí jiná pravidla vstupu.

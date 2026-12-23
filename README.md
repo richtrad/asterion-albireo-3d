@@ -8,12 +8,16 @@ Albireo na soutoku Královské a Měsíční řeky. Základem je stav města pod
 
 ## Cesty do Albirea
 
+[Rejstřík míst podle plánu z Dálav](https://richtrad.github.io/asterion-albireo-3d/#domy) je pod plánem města. Vyber rok, otevři rejstřík a klikni na číslo stavby. Najdeš tu i oba výskyty čísla 31. Tajná sídla a místa spojená se zápletkami neprozrazujeme.
+
 - [Lordův palác](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m4) a [Sloní věž](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m14) leží na vnitřní straně oblouku Zlaté promenády.
 - [Na Riodenově mostě](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m195) zvedni z pevného pole mostu obě poloviny vozovky klávesou **X**. Klávesou **R** přejdeš k dalšímu mostu. U tří hlavních říčních bran zavře **N** průjezd i vodní cestu.
 - [Na severu Východní čtvrti](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m210) projdi mezi bílými zdmi do dvora, ke studni a do otevřené studovny. Klávesa **8** tě provede místy v diaspoře. Klávesa **O** vede k opevnění a západní kolonii.
 
 - [Vejdi do penzionu U Modrého stínu](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m224). Vlevo od recepce vede 26 schodů do patra. Pokojem se dostaneš na balkon nad vstupem. Z druhého konce čtvrti se dá vstoupit do [strážnice u řeky](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m229).
 - [Pohled od severu](https://richtrad.github.io/asterion-albireo-3d/#veduta) zachycuje Albireo bez dodatečných osad. Z jednotlivých míst na panoramatu lze vstoupit do procházky v roce 845.
+
+- [Od chrámu na západ](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#zapad) je to pěšky 520 metrů. Klávesou **7** zastavíš na místě. [U zdi](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m239) zkus klávesu **Y**. Oba stavy si můžeš porovnat i [na jednom obrázku](https://richtrad.github.io/asterion-albireo-3d/#zapad).
 
 | Klávesa | Činnost |
 |---|---|
@@ -23,6 +27,7 @@ Albireo na soutoku Královské a Měsíční řeky. Základem je stav města pod
 | M | Plán města s možností přemístění |
 | T, G | Prohlídka promenády nebo cesta z přístavu na Velkou tržnici |
 | J, U, C, B, V | Zlatá, Malá, Vnitřní, Přístavní a Východní čtvrť |
+| 7, 0 | Cesta k západní zdi, samostatné zastávky u hřbitova |
 | 9 | Od severní brány k penzionu a strážnici |
 | K, H | Kvalita zobrazení a skrytí ovládání |
 

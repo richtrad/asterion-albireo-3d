@@ -52321,7 +52321,9 @@ function era(val){
  $('era').textContent=val?'852+  ·  kolonie a diaspora':'845  ·  původní město'
  $('era').setAttribute('aria-pressed',String(val))
  $('tracing').replaceChildren()
- if(index===13||D.frontier[index-startFrontier]?.late){viewMoved=!val;text();if(!val){let east=index>=210&&index<=222;$('title').textContent=east?'Proluky na východě':'Před západními hradbami';$('desc').textContent='Rok 845 · před založením '+(east?'diaspory':'kolonie')}}
+ if((index===239||index===240)&&!viewMoved&&!riding){
+  index=val?240:239;text()
+ }else if(index===13||D.frontier[index-startFrontier]?.late){viewMoved=!val;text();if(!val){let east=index>=210&&index<=222;$('title').textContent=east?'Proluky na východě':'Před západními hradbami';$('desc').textContent='Rok 845 · před založením '+(east?'diaspory':'kolonie')}}
  changed()
 }
 $('raise').onclick=switchSpan;$('era').onclick=()=>era(!showColony)
@@ -52334,7 +52336,7 @@ function mechanismTime(dt){
 }
 
 const select=$('views'),atlas=$('atlas'),dialogs=[atlas,meta]
-for(const [title,first,last] of [['Severní pohled a interiéry',223,232],['Elfská diaspora • od 852',210,223],['Sarindarská kolonie • od 852',startFrontier,startFrontier+13],['Brány a opevnění',startFrontier+13,startFrontier+29],['Zvedací mosty',startFrontier+29,startFrontier+41],['Uličky kolonie',startFrontier+41,210],['Zlatá čtvrť a promenáda',startGold,startFrontier],['Malá čtvrť',startAcademy,startGold],['Vnitřní čtvrť',startInner,startAcademy],['Přístavní čtvrť',startHarbour,startInner],['Východní čtvrť',startEast,startHarbour],['Celé Albireo',0,startEast]]){
+for(const [title,first,last] of [['Od chrámu ke zdi',232,243],['Severní pohled a interiéry',223,232],['Elfská diaspora • od 852',210,223],['Sarindarská kolonie • od 852',startFrontier,startFrontier+13],['Brány a opevnění',startFrontier+13,startFrontier+29],['Zvedací mosty',startFrontier+29,startFrontier+41],['Uličky kolonie',startFrontier+41,210],['Zlatá čtvrť a promenáda',startGold,startFrontier],['Malá čtvrť',startAcademy,startGold],['Vnitřní čtvrť',startInner,startAcademy],['Přístavní čtvrť',startHarbour,startInner],['Východní čtvrť',startEast,startHarbour],['Celé Albireo',0,startEast]]){
  const group=document.createElement('optgroup');group.label=title
  for(let i=first;i<last;i++){let a=document.createElement('option');a.textContent=shots[i][0];a.value=String(i);group.appendChild(a)}
  select.appendChild(group)
@@ -52390,8 +52392,43 @@ function tradeCheck(){
  for(let i=0;i<=n;i++)if(sampleTrade(freshLength*i/n).y<1.69)faults++
  return {m:freshLength,faults,samples:n+1}
 }
-const travelLimit=()=>trading?freshLength:lengthRoad
+// Walking route from the forecourt down to the old western rampart. Both time layers
+// use the same path. Camera height comes from the identical terrain as free walking.
+let western=false
+const gateWalk=[]
+for(const [x,z]of D.west.tracks[0].points){
+ const last=gateWalk[gateWalk.length-1]
+ gateWalk.push({x,z,s:last?last.s+Math.hypot(x-last.x,z-last.z):0})
+}
+const gateLength=gateWalk.at(-1).s
+function westSample(d){
+ const s=Math.max(0,Math.min(gateLength,d))
+ let k=1;while(k<gateWalk.length-1&&gateWalk[k].s<s)k++
+ const a=gateWalk[k-1],b=gateWalk[k],f=(s-a.s)/(b.s-a.s)
+ const x=a.x+(b.x-a.x)*f,z=a.z+(b.z-a.z)*f
+ return V(x,1.70+level(x,z),z)
+}
+function westProof(){
+ const n=Math.ceil(gateLength*10),gaps=[]
+ for(let i=0;i<=n;i++)if(westSample(i*gateLength/n).y<1.699)gaps.push(i)
+ return {metres:gateLength,samples:n+1,gaps}
+}
+function westFrame(){
+ const d=distRoad,p=westSample(d),aim=westSample(d+5.9).sub(westSample(d-4.9)).normalize()
+ const remain=gateLength-d
+ const focus=(point,spread)=>Math.exp(-((remain-point)**2)/(spread*spread))
+ const look=-.24*focus(467,19)-.37*focus(267,26)+.83*focus(196,13)-.71*focus(147,19)+1.16*focus(36,9)-.77*focus(8,5)
+ aim.applyAxisAngle(V(0,1,0),look)
+ aim.y=.018-.163*focus(192,17)-.116*focus(39,7)+.21*focus(1,11)
+ cam.position.copy(p);control.target.copy(p).addScaledVector(aim,13);cam.lookAt(control.target)
+ $('pos').value=d
+ const place=remain>461?'Před Aurionovým chrámem':remain>273?'Ulicí mezi vilami':remain>212?'Východní okraj hřbitova':remain>93?'Hlavní cesta mezi hroby':remain>52?'Branka k hradbám':remain>21?'U kameníka':showColony?'U opravené zdi':'Průhled do Tabitského lesa'
+ $('desc').textContent=Math.round(d)+' / '+Math.round(gateLength)+' m · '+place
+ need=reflect=true
+}
+const travelLimit=()=>western?gateLength:trading?freshLength:lengthRoad
 function roadFrame(){
+ if(western){westFrame();return}
  if(trading){tradeFrame();return}
  const p=sample(distRoad),q=sample(distRoad-15),v=sample(distRoad+22)
  cam.position.copy(p);control.target.copy(p).add(v.sub(q));control.target.y=5.32;cam.lookAt(control.target)
@@ -52403,26 +52440,28 @@ function stopRoad(){
  if(!riding)return
  const lastLook=cam.getWorldDirection(V(0,0,0)),at=cam.position.clone()
  riding=rideOn=false;$('journey').hidden=true;$('route').classList.remove('on')
- if(trading){
-  trading=false;viewMoved=true
+ if(trading||western){
+  western=trading=false;viewMoved=true
   stand(at.x/scale+850,at.z/scale+650,(at.x+lastLook.x)/scale+850,(at.z+lastLook.z)/scale+650)
   pitch=Math.asin(lastLook.y);pointWalk();return
  }
  control.enabled=true;mode='orbit';control.target.y=.1;control.update();viewMoved=true;text()
 }
-function journey(freshRoute=false){
+function journey(freshRoute=false,wallRoute=false){
  restoreDecks()
  savedWalk=null;
- if(riding&&freshRoute===trading){stopRoad();return}
- trading=freshRoute
+ if(riding&&freshRoute===trading&&wallRoute===western){stopRoad();return}
+ trading=freshRoute;western=wallRoute
  held.clear();mode='orbit';control.enabled=false;auto=false;riding=true;distRoad=0
  text();$('coord').textContent='Okruh přes tři mosty';$('title').textContent='Zlatá promenáda'
  if(trading){$('coord').textContent='Po cestě čerstvého zboží';$('title').textContent='Z mola na trh'}
+ if(western){$('coord').textContent='Zlatá čtvrť';$('title').textContent='Od chrámu ke zdi'}
+ $('westTrip').textContent=western?'Promenáda':'K hradbám'
  $('otherTrip').textContent=trading?'Promenáda':'Na trh'
  $('journey').hidden=false;$('route').classList.add('on');$('pos').max=travelLimit()
  pauseRoad(true);roadFrame()
 }
-$('route').onclick=()=>journey(riding&&trading);$('otherTrip').onclick=()=>journey(!trading);$('hold').onclick=()=>pauseRoad(!rideOn)
+$('route').onclick=()=>journey(riding&&trading,riding&&western);$('westTrip').onclick=()=>journey(false,!western);$('otherTrip').onclick=()=>journey(!trading);$('hold').onclick=()=>pauseRoad(!rideOn)
 $('pos').oninput=e=>{distRoad=+e.target.value;pauseRoad(false);roadFrame()}
 $('pos').onchange=()=>$('pos').blur()
 $('end').onclick=stopRoad
@@ -52446,6 +52485,7 @@ function text(){
  document.body.dataset.mode=mode
 }
 function go(i){
+ if(showColony&&D.frontier[(i+shots.length)%shots.length-startFrontier]?.year===845)era(false)
  if(!showColony&&(i===13||D.frontier[(i+shots.length)%shots.length-startFrontier]?.late))era(true)
  savedWalk=null;stopRoad()
  auto=false;mode='orbit';control.enabled=true;viewMoved=false;held.clear()
@@ -52464,7 +52504,7 @@ function stand(x,z,tx,tz,standing){
 }
 let savedWalk=null
 function walkToggle(){
- if(riding){const wasTrade=trading;stopRoad();if(wasTrade)return;const p=cam.position,v=cam.getWorldDirection(V(0,0,0));stand(p.x/scale+850,p.z/scale+650,p.x/scale+850+v.x*10,p.z/scale+650+v.z*10);return}
+ if(riding){const wasTrade=trading||western;stopRoad();if(wasTrade)return;const p=cam.position,v=cam.getWorldDirection(V(0,0,0));stand(p.x/scale+850,p.z/scale+650,p.x/scale+850+v.x*10,p.z/scale+650+v.z*10);return}
  if(mode==='walk'){
   savedWalk={p:cam.position.clone(),yaw,pitch,index};const p=cam.position.clone(),q=p.clone().addScaledVector(cam.getWorldDirection(V(0,0,0)),64)
   q.y=0;cam.position.copy(p);cam.position.y=79;control.target.copy(q);mode='orbit';control.enabled=true;control.update();viewMoved=true;need=reflect=true;text()
@@ -52536,7 +52576,10 @@ function drawMap(){
   D.banks.forEach(q=>line(q,'#077e95',5))
   D.prom.forEach(q=>line(q,'#dca039b3',19))
   D.bridges.forEach(q=>line(q.map(v=>[850+v[0]/scale,650+v[1]/scale]),'#cc5d22',10))
-  for(const [r,x,len,mode,late] of D.wallPlan||[]){if(late&&!showColony||mode===2)continue;line([x-len/2,x+len/2].map(j=>[850+(r.pos[0]+j*Math.cos(r.a))/scale,650-(r.pos[1]+j*Math.sin(r.a))/scale]),'#804e34',3)}
+  for(const [r,x,len,mode,late] of D.wallPlan||[]){if(late===1&&!showColony||late===-1&&showColony||mode===2)continue;line([x-len/2,x+len/2].map(j=>[850+(r.pos[0]+j*Math.cos(r.a))/scale,650-(r.pos[1]+j*Math.sin(r.a))/scale]),'#804e34',3)}
+  const westernTrace=gateWalk.map(p=>[850+p.x/scale,650+p.z/scale])
+  line(westernTrace,'#faf1ca',7)
+  line(westernTrace,'#8e422d',3)
   if(showColony&&D.whiteWall)line(D.whiteWall,'#2b8a83',3,null,true)
   D.east.forEach((spot,i)=>{
    if(i===5||i===11)return
@@ -52648,6 +52691,8 @@ window.addEventListener('keydown',e=>{
  case 'KeyB':choose(index<startHarbour||index>=startInner-1?startHarbour:index+1);break
  case 'KeyC':choose(index<startInner||index>=startAcademy-1?startInner:index+1);break
   case 'KeyU':choose(index<startAcademy||index>=startGold-1?startAcademy:index+1);break
+  case 'Digit0':choose(index<232||index>=242?232:index+1);break
+  case 'Digit7':journey(false,true);break
   case 'Digit9':choose(index<223||index>=231?223:index+1);break
   case 'Digit8':choose(index<210||index>=222?210:index+1);break
   case 'KeyO':choose(index<startFrontier||index>=209?startFrontier:index+1);break
@@ -52750,7 +52795,7 @@ function run(now){
  const seconds=Math.min(.32,Math.max(0,(now-moveAt)/1000));let elapsed=Math.min(.09,seconds);moveAt=now
  if(!dialogs.some(q=>q.open)&&!document.hidden){
   activity();mechanismTime(seconds);portals(seconds)
-  if(riding&&rideOn){distRoad+=elapsed*(trading?4.13:12.01);if(distRoad>=travelLimit()){distRoad=travelLimit();pauseRoad(false)}roadFrame()}
+  if(riding&&rideOn){distRoad+=elapsed*(western?3.29:trading?4.13:12.01);if(distRoad>=travelLimit()){distRoad=travelLimit();pauseRoad(false)}roadFrame()}
   if(held.size&&!riding)advance(elapsed)
   if(auto){
    const t=control.target;cam.position.sub(t).applyAxisAngle(V(0,1,0),.079*elapsed).add(t);control.update();need=reflect=true
@@ -52767,15 +52812,20 @@ function run(now){
 }
 function startAtMarker(){
  const m=location.hash.match(/^#m(\d{1,3})$/)
- const oldYear=new URLSearchParams(location.search).get('rok')==='845'
+ const wantsPath=location.hash==='#zapad'
+ const oldYear=new URLSearchParams(location.search).get('rok')==='845'||wantsPath
  const target=m&&Number(m[1])<walkers.length?Number(m[1]):oldYear?4:210
  if((oldYear||target===223)&&showColony)era(false)
  for(const d of dialogs)if(d.open)d.close()
  savedWalk=null;held.clear()
+ if(wantsPath){
+  if(riding)stopRoad()
+  go(114);journey(false,true);draw();return
+ }
  go(target);if(!new URLSearchParams(location.search).has('nadhled'))stand(...walkers[target]);draw()
 }
 fit();startAtMarker();window.addEventListener('hashchange',startAtMarker);$('wait').hidden=true
 window.lines=[gpu,objectCount];window.showMe=i=>{go(i);draw()}
-window.albireo={era,mechanics:()=>({showColony,gateProgress,locks,gate:atGate(),gates:[grilles.length,chains.length],targets,steps,parts:motors.map(q=>q.length),active:whichSpan(),moving:motors.map(arr=>arr.filter(p=>!p.mat.equals(p.start)).length)}),level,tradeCheck,passageCheck,shots,lengthRoad,walkers,walk:i=>{go(i);stand(...walkers[index]);draw()},get stats(){return [performanceMode,vis,...frameStats]},routePass:()=>{let faults=0;for(let i=0;i<lengthRoad;i+=.5){let p=sample(i);if(level(p.x,p.z)<0)faults++}return faults},get state(){return {soundOn,noteCount,mode,index,evening,auto,riding,trading,rideOn,distRoad,pos:cam.position.toArray(),forward:cam.getWorldDirection(V(0,0,0)).toArray(),walkable:level(cam.position.x,cam.position.z,cam.position.y-1.70)}},check:()=>D.bridges.map(b=>{let [a,c]=b,ok=true;for(let i=0;i<=500;i++){let f=i/500;ok=ok&&(level(a[0]*(1-f)+c[0]*f,a[1]*(1-f)+c[1]*f)>=0)}return ok})}
+window.albireo={era,mechanics:()=>({showColony,gateProgress,locks,gate:atGate(),gates:[grilles.length,chains.length],targets,steps,parts:motors.map(q=>q.length),active:whichSpan(),moving:motors.map(arr=>arr.filter(p=>!p.mat.equals(p.start)).length)}),level,tradeCheck,westProof,passageCheck,shots,lengthRoad,walkers,walk:i=>{go(i);stand(...walkers[index]);draw()},get stats(){return [performanceMode,vis,...frameStats]},routePass:()=>{let faults=0;for(let i=0;i<lengthRoad;i+=.5){let p=sample(i);if(level(p.x,p.z)<0)faults++}return faults},get state(){return {soundOn,noteCount,mode,index,evening,auto,riding,trading,western,rideOn,distRoad,pos:cam.position.toArray(),forward:cam.getWorldDirection(V(0,0,0)).toArray(),walkable:level(cam.position.x,cam.position.z,cam.position.y-1.70)}},check:()=>D.bridges.map(b=>{let [a,c]=b,ok=true;for(let i=0;i<=500;i++){let f=i/500;ok=ok&&(level(a[0]*(1-f)+c[0]*f,a[1]*(1-f)+c[1]*f)>=0)}return ok})}
 requestAnimationFrame(run)
 })().catch(err=>{document.getElementById('wait').textContent='Pro zobrazení je potřeba aktuální Chrome nebo Edge s WebGL 2. '+err.message;console.error(err)})
