@@ -25,6 +25,10 @@ Základ představuje stav Albirea k roku 845 k. l. Při prvním otevření proch
 
 **Osady.** Půdorysný plán zahrnuje i osídlení popsané pro pozdější dobu. Při návratu k roku 845 zůstane za západní zdí volný prostor a na severu Východní čtvrti starší ulice a proluky.
 
+**Penzion a strážnice.** Penzion U Modrého stínu je na plánu č. 38. Plátěné stříšky, vnitřní dispozice, vybavení světnice i pokoje v patře jsou návrh. Totéž platí pro podobu služby v domě č. 39 u Měsíční řeky. Na plánu v *Dálavách* už je strážnice zakreslena. *Čas temna* na s. 126 ji uvádí mezi novějšími změnami východního břehu. Proto je v procházce zachována na obou časových vrstvách. Přesný rok stavby zůstává otevřený.
+
+**Pohled od severu.** Podle polohy sedmnácti orientačních bodů, mezi nimi mostů, bran a rohů hradeb, jsme v modelu nastavili rovnoběžné promítání se sklonem 23,75° a odklonem přibližně 5° od severojižní osy. Střední kvadratická odchylka těchto bodů je 47 obrazových bodů při šířce předlohy přepočtené na 1 500 bodů. Výšky jsme nechali v měřítku ulice. Veduta kreslí hlavní stavby nápadně vysoké. V galerii je vlastní render vyrobený v Blenderu.
+
 ## Co jsme doplnili
 
 Čas temna na straně 126 popisuje příchod přibližně pěti set elfů z Mar’Nubu, polohu jejich osady, dvoumetrovou bílou zeď, volný přístup i spolupráci s Univerzitou magie. Pět průchodů podél cest, padesát obytných dvorů, studna, zahrádky a otevřená studovna jsou návrh možného uspořádání. Počet modelových dvorů nelze použít jako údaj o počtu domácností. V Rilondu platí jiná pravidla vstupu.

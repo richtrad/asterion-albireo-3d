@@ -3,7 +3,7 @@ const $=s=>document.getElementById(s)
 const zones={all:'Vše',soutok:'Soutok',zlata:'Zlatá',pristav:'Přístavní',vychod:'Východní',vnitrni:'Vnitřní',mala:'Malá',diaspora:'Diaspora',kolonie:'Kolonie',hradby:'Opevnění',mosty:'Mosty',hranice:'Mezi čtvrtěmi'}
 const catalog=new Map(fotografie.map(f=>[f.id,f]))
 const file=(i,dir='pohledy')=>dir+'/'+String(i).padStart(3,'0')+'.webp'
-const hero=[107,6,2,192,1],picks=[2,188,51,79,207,3,118,60,112,107,21,192,160,1,16,30,4,19,5,217,149,81]
+const hero=[107,6,2,192,1],picks=[2,188,218,3,207,79,216,51,223,107,60,220,118,224,112,192,160,1,16,30,4,19,5,217,149,81]
 let slide=0,zone='all',visible=[],count=0,browse=[],focus=0,pointer=0
 const order=[...new Set([...picks,...fotografie.map(f=>f.id).sort((a,b)=>a-b)])].filter(k=>catalog.has(k))
 const fold=s=>s.toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
@@ -89,7 +89,7 @@ $('viewer').addEventListener('keydown',e=>{
 })
 $('picture').addEventListener('touchstart',e=>{pointer=e.changedTouches[0].clientX},{passive:true})
 $('picture').addEventListener('touchend',e=>{const d=pointer-e.changedTouches[0].clientX;if(Math.abs(d)>52)details(Math.sign(d))},{passive:true})
-const markers=[[719,590,4,'Lordův palác'],[553,994,86,'Univerzita magie'],[1005,427,7,'Velká tržnice'],[1251,728,210,'Elfská diaspora'],[93,669,166,'Sarindarská kolonie'],[1004,658,6,'Přístav'],[439,553,114,'Chrám Auriona'],[1228,862,21,'Východní čtvrť'],[710,831,71,'Malá tržnice'],[877,479,195,'Riodenův most']]
+const markers=[[963,970,224,'U Modrého stínu'],[1166,908,229,'Strážnice u řeky'],[719,590,4,'Lordův palác'],[553,994,86,'Univerzita magie'],[1005,427,7,'Velká tržnice'],[1251,728,210,'Elfská diaspora'],[93,669,166,'Sarindarská kolonie'],[1004,658,6,'Přístav'],[439,553,114,'Chrám Auriona'],[1228,862,21,'Východní čtvrť'],[710,831,71,'Malá tržnice'],[877,479,195,'Riodenův most']]
 for(const [x,y,j,title]of markers){
  const pin=document.createElement('a')
  pin.href='prochazka.html#m'+j
@@ -102,3 +102,39 @@ filter()
 if(location.protocol.startsWith('http'))fetch('model/index.json').then(r=>r.json()).then(data=>{
  for(const el of document.querySelectorAll('.downloadTotal'))el.textContent=Math.round(data.packed/1000000)+' MB'
 }).catch(()=>{})
+
+
+// Positions projected by the north-facing panorama camera, relative to the 3840 × 1440 frame.
+const skyline=[["Montarova brána",12.14,28.51,185],["Montarův most",36.77,43.08,203],["Přístav",41.22,52.56,6],["Riodenova brána",52.03,86.17,179],["Sloní věž",55.94,53.42,3],["Univerzita",64.52,31.42,86],["Aurionův chrám",71.38,56.98,114],["Firunova brána",88.1,28.35,182]]
+for(const [i,[name,x,y,go]] of skyline.entries()){
+ const pin=document.createElement('a'),legend=document.createElement('a')
+ pin.href=legend.href='prochazka.html?rok=845#m'+go
+ pin.style.left=x+'%';pin.style.top=y+'%'
+ pin.textContent=i+1;pin.title=name;pin.className='spot'
+ pin.setAttribute('aria-label',(i+1)+' · '+name)
+ const sym=document.createElement('b');sym.textContent=i+1
+ legend.append(sym,document.createTextNode(name))
+ const link=on=>{pin.classList.toggle('selected',on);legend.classList.toggle('selected',on)}
+ for(const el of [legend,pin]){
+  el.onpointerenter=el.onfocus=()=>link(true)
+  el.onpointerleave=el.onblur=()=>link(false)
+ }
+ $('skyline').append(pin)
+ document.querySelector('.places').append(legend)
+}
+$('largePan').onclick=document.querySelector('.bigView').onclick=()=>view(216,[216])
+const mapImage=$('map').querySelector('img')
+for(const flip of document.querySelectorAll('.years button'))flip.onclick=()=>{
+ const late=flip.dataset.epoch==='852'
+ for(const b of document.querySelectorAll('.years button'))b.setAttribute('aria-pressed',String(b===flip))
+ const picture='model/'+(late?'plan':'845')+'.webp'
+ mapImage.src=picture
+ mapImage.alt=late?'Plán Albirea po roce 852 s elfskou diasporou a sarindarskou kolonií':'Albireo roku 845, před založením diaspory a kolonie'
+ $('mapFull').href=picture
+ $('mapAge').textContent=late?'Za západní zdí leží sarindarská kolonie. Na východě se mezi domy rozkládá elfská diaspora.':'V roce 845 ještě ve městě nejsou usazené obě komunity a za západní zdí zůstává volná krajina.'
+ for(const el of $('map').querySelectorAll('a')){
+  const go=el.hash.slice(2)
+  el.hidden=!late&&(go==='166'||go==='210')
+  el.href='prochazka.html'+(late?'':'?rok=845')+'#m'+go
+ }
+}

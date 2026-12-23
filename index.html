@@ -56,10 +56,14 @@
 <a class="route" href="prochazka.html#m195"><img src="pohledy/188.webp" alt="Zvednutá pole Riodenova mostu a jeho dřevěné převody" loading="lazy"><div><span class="label">Na řekách</span><h3>Brány a mosty</h3></div><svg><use href="#jump"/></svg></a>
 <a class="route" href="prochazka.html#m210"><img src="pohledy/204.webp" alt="Volný vstup mezi bílé zdi elfské osady" loading="lazy"><div><span class="label">Východní čtvrť &nbsp; · &nbsp; 852+</span><h3>Elfská diaspora</h3></div><svg><use href="#jump"/></svg></a>
 </div>
+<div class="visit">
+<a href="prochazka.html#m224"><img src="nahledy/218.webp" width="128" height="86" loading="lazy" alt=""><span><small>Penzion U Modrého stínu</small><strong>Od knihy hostů až na balkon</strong></span><svg><use href="#jump"/></svg></a>
+<a href="prochazka.html#m229"><img src="nahledy/223.webp" width="128" height="86" loading="lazy" alt=""><span><small>Strážnice u Měsíční řeky</small><strong>Ke stolu městské hlídky</strong></span><svg><use href="#jump"/></svg></a>
+</div>
 <details id="ovladani"><summary>Jak se pohybovat a ovládat mosty</summary><div class="keygrid">
 <p><kbd>W A S D</kbd> Chůze, se Shiftem běh. Tažením myši nebo prstu se rozhlédneš. <kbd>F</kbd> přepíná mezi chůzí a pohledem z výšky.</p>
 <p><kbd>R</kbd> Přesun k dalšímu mostu. Z pevného pole jej zvedneš nebo spustíš klávesou <kbd>X</kbd>. U hlavní brány ovládá <kbd>N</kbd> mříž a říční řetěz.</p>
-<p><kbd>Y</kbd> Přepnutí mezi rokem 845 a pozdější podobou s kolonií a diasporou. <kbd>8</kbd> prochází diasporu. <kbd>O</kbd> zavede ke kolonii a hradbám.</p>
+<p><kbd>Y</kbd> Přepnutí mezi rokem 845 a pozdější podobou s kolonií a diasporou. <kbd>8</kbd> prochází diasporu. <kbd>O</kbd> zavede k hradbám. Klávesou <kbd>9</kbd> vstoupíš do penzionu a strážnice.</p>
 <p><kbd>T</kbd> Projížďka po Zlaté promenádě. <kbd>G</kbd> Cesta z přístavu na trh. <kbd>M</kbd> Plán s přesunem kliknutím. <kbd>K</kbd> Volba kvality obrazu.</p></div>
 </details>
 </section>
@@ -72,11 +76,25 @@
 <div class="more"><button id="more" class="button line">Další pohledy <svg><use href="#next"/></svg></button></div>
 <noscript>Galerie a model potřebují zapnutý JavaScript. <a href="https://github.com/richtrad/asterion-albireo-3d/tree/main/pohledy">Otevřít jednotlivé obrázky.</a></noscript>
 </div></section>
+<section id="veduta" class="wrap panorama">
+<p class="rubric"><i></i>Za Riodenovou bránou</p>
+<div class="heading"><h2>Albireo od severu</h2>
+<p>Z tohoto břehu je východ vlevo. Sleduj řeku od brány až k místu, kde se stýká s Měsíční řekou. Čísla tě zavedou k jednotlivým stavbám.</p></div>
+<figure>
+<div id="skyline"><button class="bigView" aria-label="Zvětšit severní pohled"><img width="3840" height="1440" loading="lazy" src="pohledy/216.webp" alt="Město od severu, přístav vlevo pod soutokem řek, Sloní věž před ním vpravo a hradby kolem města."></button></div>
+<figcaption>
+<div role="navigation" class="places" aria-label="Místa na panoramatu"></div>
+<div class="credits"><p>Pohled jsme složili podle poloh sedmnácti míst na vedutě Tomáše Brady z roku 848. Výšky staveb odpovídají modelu. Kolonie a diaspora vznikly později.</p><button class="textLink" id="largePan">Zvětšit panorama <svg><use href="#frame"/></svg></button></div>
+</figcaption></figure>
+</section>
 <section id="plan" class="wrap split">
 <div><p class="rubric"><i></i>Orientace</p><h2>Plán města</h2>
 <p>Najdi přístav, přejdi přes řeku k paláci nebo se vydej do uliček za promenádou. Značky na plánu tě přenesou přímo do procházky.</p>
-<p class="note">Plán je odvozený z modelu. Najdeš na něm i sarindarskou kolonii za západní zdí a elfskou diasporu na východě.</p>
-<a class="textLink" href="model/plan.webp" target="_blank" rel="noopener">Otevřít celý plán <svg><use href="#jump"/></svg></a>
+<div class="years" role="group" aria-label="Časová vrstva plánu">
+<button aria-pressed="false" data-epoch="845">845</button>
+<button aria-pressed="true" data-epoch="852">Od roku 852</button></div>
+<p class="note" id="mapAge" aria-live="polite">Za západní zdí leží sarindarská kolonie. Na východě se mezi domy rozkládá elfská diaspora.</p>
+<a class="textLink" id="mapFull" href="model/plan.webp" target="_blank" rel="noopener">Otevřít celý plán <svg><use href="#jump"/></svg></a>
 </div>
 <div id="map"><img src="model/plan.webp" width="1760" height="1260" loading="lazy" alt="Plán Albirea s pěti čtvrtěmi kolem soutoku a s dvojicí pozdějších osad. Sever je nahoře."></div>
 </section>

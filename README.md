@@ -6,11 +6,14 @@
 
 Albireo na soutoku Královské a Měsíční řeky. Základem je stav města podle *Dálav* v roce 845 k. l. Přepínač **Y** přidává dvě osady doložené od roku 852. Ostatní změny v mladších pramenech nejsou do tohoto přepínače zahrnuty.
 
-## Tři cesty do Albirea
+## Cesty do Albirea
 
 - [Lordův palác](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m4) a [Sloní věž](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m14) leží na vnitřní straně oblouku Zlaté promenády.
 - [Na Riodenově mostě](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m195) zvedni z pevného pole mostu obě poloviny vozovky klávesou **X**. Klávesou **R** přejdeš k dalšímu mostu. U tří hlavních říčních bran zavře **N** průjezd i vodní cestu.
 - [Na severu Východní čtvrti](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m210) projdi mezi bílými zdmi do dvora, ke studni a do otevřené studovny. Klávesa **8** tě provede místy v diaspoře. Klávesa **O** vede k opevnění a západní kolonii.
+
+- [Vejdi do penzionu U Modrého stínu](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m224). Vlevo od recepce vede 26 schodů do patra. Pokojem se dostaneš na balkon nad vstupem. Z druhého konce čtvrti se dá vstoupit do [strážnice u řeky](https://richtrad.github.io/asterion-albireo-3d/prochazka.html#m229).
+- [Pohled od severu](https://richtrad.github.io/asterion-albireo-3d/#veduta) zachycuje Albireo bez dodatečných osad. Z jednotlivých míst na panoramatu lze vstoupit do procházky v roce 845.
 
 | Klávesa | Činnost |
 |---|---|
@@ -20,6 +23,7 @@ Albireo na soutoku Královské a Měsíční řeky. Základem je stav města pod
 | M | Plán města s možností přemístění |
 | T, G | Prohlídka promenády nebo cesta z přístavu na Velkou tržnici |
 | J, U, C, B, V | Zlatá, Malá, Vnitřní, Přístavní a Východní čtvrť |
+| 9 | Od severní brány k penzionu a strážnici |
 | K, H | Kvalita zobrazení a skrytí ovládání |
 
 ## Model a zdrojové soubory
@@ -28,7 +32,7 @@ V [Releases](https://github.com/richtrad/asterion-albireo-3d/releases) jsou edit
 
 Vlastní webová geometrie je zde v adresáři [model](model/). Soubor [index.json](model/index.json) popisuje pořadí částí, délky, pozice v paměti a kontrolní součty. Po rozbalení gzip se díly skládají do jednoho pole. Položka `layout` odkazuje na samostatně zabalený JSON s instancemi, polohami, geometrií pro tři úrovně detailu, polygony překážek a zastávkami. [Prohlížeč modelu](zdroj/prochazka.js) používá [Three.js r149 a OrbitControls](zdroj/LICENCE-Three.txt). Veřejná stránka načítá jejich spojenou podobu v souboru `model/mesto.js`.
 
-Staženou samostatnou procházku lze otevřít dvojklikem. Pro práci s tímto repozitářem spusť z jeho kořene místní HTTP server, například `python -m http.server 8000 --bind 127.0.0.1`, a otevři [místní stránku](http://127.0.0.1:8000/). Pro přímý odkaz na zastávku použij `prochazka.html#m210`. Pro nadhled použij `prochazka.html?nadhled=1#m210`.
+Staženou samostatnou procházku lze otevřít dvojklikem. Pro práci s tímto repozitářem spusť z jeho kořene místní HTTP server, například `python -m http.server 8000 --bind 127.0.0.1`, a otevři [místní stránku](http://127.0.0.1:8000/). Pro přímý odkaz na zastávku použij `prochazka.html#m210`. Přímý odkaz na starší dobu má tvar `prochazka.html?rok=845#m4`. Pro nadhled použij `prochazka.html?nadhled=1#m210`.
 
 ## Míra jistoty
 

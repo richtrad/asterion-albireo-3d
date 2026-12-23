@@ -302,6 +302,47 @@ surface.onBeforeCompile=shader=>{
       outgoingLight=outgoingLight*dome+vec3(.035,.018,.005)*alb;
     }
   }
+  // The actual positions of the candlesticks in the two refurbished houses.
+  // Local coordinates keep the bounce, sill lighting and flame falloff attached to the parcel.
+  if(roomDims.x< -37.5 && lp.y<9.3 && abs(lp.z)<6.13 && abs(lp.x)<8.98 && k!=18.){
+    bool lodging=roomDims.x> -38.5;
+    bool upper=lodging&&lp.y>4.574;
+    float front=(!lodging?5.815:upper?5.81:2.75)-lp.z;
+    float roof=upper?8.922:lodging?4.407:4.996;
+    if(front>0. && lp.y<roof){
+      float z=lp.y-(upper?4.705:.18);
+      float side=8.74-abs(lp.x), back=5.96+lp.z;
+      float fromWall=min(min(front,back),side);
+      float windowX=min(abs(abs(lp.x)-2.729),abs(abs(lp.x)-6.527));
+      float jamb=1.-smoothstep(.48,1.27,windowX);
+      float door=1.-smoothstep(1.,2.52,abs(lp.x));
+      float daylight=(.57*jamb+.43)*exp(-min(back,front)*.491);
+      float entrance=exp(-front*.374)*door;
+      float contact=(1.-smoothstep(.02,1.34,fromWall))*(1.-smoothstep(.08,1.43,z));
+      float falloff=.524+.29*daylight+.23*entrance-.235*contact;
+      outgoingLight*=mix(vec3(1.),vec3(1.,.945,.851)*falloff,smoothstep(.03,.694,fromWall));
+      vec3 lamp=lp-(!lodging?vec3(-5.507,1.458,.636):upper?vec3(7.63,6.108,3.868):vec3(6.229,1.596,1.482));
+      float fire=1.05/(.159+dot(lamp,lamp));
+      if(!upper){
+        vec3 low=lp-(lodging?vec3(6.45,1.596,-3.373):vec3(-3.49,1.458,-.879));
+        fire+=.951/(.151+dot(low,low));
+        if(lodging){vec3 corner=lp-vec3(-5.36,1.211,.961);fire+=.812/(.216+dot(corner,corner));}
+      }
+      if(lodging&&upper){
+        vec3 sconce=vec3(lp.x+8.027,lp.y-6.519,abs(lp.z+2.10)-1.341);
+        vec3 taper=lp-vec3(-5.231,5.918,.916);
+        fire+=1.392/(.295+dot(sconce,sconce))+.603/(.181+dot(taper,taper));
+      }
+      if(!lodging){
+        vec3 sconce=lp-(lp.z<0.?vec3(3.667,2.86,-4.994):vec3(-3.818,3.11,4.899));
+        fire+=1.18/(.349+dot(sconce,sconce));
+      }
+      vec3 day=alb*vec3(.397,.44,.459)*(daylight+.636*entrance)*(1.-.81*twilight);
+      vec3 warm=alb*vec3(1.,.456,.14)*fire*(.67+.94*twilight);
+      outgoingLight+=day+warm;
+      if(k==3.)outgoingLight+=vec3(.047,.021,.005)*fire*(.39+fr);
+    }
+  }
   vec3 toInn=wp-vec3(419.68,2.1,833.2);
   if(dot(toInn,toInn)<100.){
     vec3 lamp=wp-vec3(422.52,2.435,836.974);
@@ -336,7 +377,7 @@ function geometry(id){
 }
 const caps=new Map(),dimensions=new Map()
 for(const [name,h,m,l,r1,r2,z,entries] of D.groups){
- const info=name.startsWith('Zlatá • ')? D.halls[name.split(' • ')[1]] : name.startsWith('Zlatá vila ')? [9,6.1,5.71,2.97] : null
+ const info=name.startsWith('Východ • L38 • ')?[-38,0,0,0]:name.startsWith('Východ • L39 • ')?[-39,0,0,0]:name.startsWith('Zlatá • ')? D.halls[name.split(' • ')[1]] : name.startsWith('Zlatá vila ')? [9,6.1,5.71,2.97] : null
  for(let q of new Set([h,m,l]))if(q>=0){
   if(info)dimensions.set(q,info)
   caps.set(q,(caps.get(q)||0)+entries.length)
@@ -570,7 +611,42 @@ for(const p of D.round){
   let k=j+'|'+m;if(!cGrid.has(k))cGrid.set(k,[]);cGrid.get(k).push(p)
  }
 }
-function level(x,z){
+// The same floor function is used for collision, height and route tests.
+// The balcony and the arcade below it occupy the same XY coordinates.
+function interior(x,z,standing){
+ if(!D.lodge)return null
+ const a=D.lodge.inn.pos,b=D.lodge.guard.pos
+ if((Math.abs(x-a[0])>14||Math.abs(z+a[1])>14)&&(Math.abs(x-b[0])>14||Math.abs(z+b[1])>14))return null
+ const {inn,guard,upper}=D.lodge
+ for(const r of [inn,guard]){
+  let dx=x-r.pos[0],dz=z+r.pos[1]
+  if(Math.abs(dx)>13||Math.abs(dz)>14)continue
+  let c=Math.cos(r.a),s=Math.sin(r.a),u=(dx*c-dz*s)/r.sc[0],v=(-dx*s-dz*c)/r.sc[1]
+  const at=h=>r.pos[2]+r.sc[2]*h
+  if(r===inn){
+   const deck=at(4.705),base=at(.202)
+   const stairs=u<=1.36&&u>=-5.984&&Math.abs(v-2.1)<.874
+   if(stairs){
+    const step=Math.min(26,Math.max(1,Math.ceil((1.36-u)/.28)))
+    const floor=base+(deck-base)*step/26
+    if(standing===undefined?step>1:Math.abs(standing-floor)>.305)return -1
+    return floor
+   }
+   if((standing??0)>at(3.681)){
+    if(Math.abs(u)>8.34||v>5.449||v< -6.781||(v< -5.58&&Math.abs(u)>7.91))return -1
+    if(upper.some(p=>inside(x,z,p)))return -1
+    if(u<1.447&&u> -5.924&&Math.abs(v-2.10)<1.17)return -1
+    return deck
+   }
+   if(u< -5.91&&u> -8.67&&Math.abs(v-2.1)<1.174&&standing!==undefined&&standing>at(2.368))return deck
+   if(Math.abs(u)<9.04&&v>=-6.384&&v<=6.09)return base
+  }else if(Math.abs(u)<9&&v>=-6.136&&v<=6.06)return at(.139)
+ }
+ return null
+}
+function level(x,z,standing){
+ const innerFloor=interior(x,z,standing)
+ if(innerFloor!==null&&(innerFloor<0||innerFloor>.29))return innerFloor
  if(Math.abs(x)>2840||Math.abs(z)>2050)return -1
  const floor=groundSpan(x,z);if(floor!==null)return floor
  for(let j=0;j<3;j++)if((locks[j]||gateProgress[j]>0)&&gateContact(x,z,j))return -1
@@ -580,6 +656,7 @@ function level(x,z){
  const a=grid.get(key),crowd=cGrid.get(key)
  if(a&&a.some(p=>(showColony||!lateShapes.has(p))&&inside(x,z,p)))return -1
  if(crowd&&crowd.some(p=>(p[3]!==-1||!showColony)&&(p[0]-x)**2+(p[1]-z)**2<p[2]*p[2]))return -1
+ if(innerFloor!==null)return innerFloor
  if(deck)return .24
  let dx=x+310.2632,dz=z+142.1053
  if(dx*dx+dz*dz<140*140){
@@ -753,8 +830,8 @@ function updateAction(){
 }
 function era(val){
  showColony=val;$('paperimg').setAttribute('src',val?paperLate:$('paperimg').dataset.rok)
- if(mode==='walk'&&level(cam.position.x,cam.position.z)<0){const t=cam.position.clone(),f=cam.getWorldDirection(V(0,0,0));stand(850+t.x/scale,650+t.z/scale,850+(t.x+f.x*10)/scale,650+(t.z+f.z*10)/scale)}
- if(savedWalk&&level(savedWalk.p.x,savedWalk.p.z)<0)savedWalk=null
+ if(mode==='walk'&&level(cam.position.x,cam.position.z,cam.position.y-1.70)<0){const t=cam.position.clone(),f=cam.getWorldDirection(V(0,0,0));stand(850+t.x/scale,650+t.z/scale,850+(t.x+f.x*10)/scale,650+(t.z+f.z*10)/scale)}
+ if(savedWalk&&level(savedWalk.p.x,savedWalk.p.z,savedWalk.p.y-1.70)<0)savedWalk=null
  $('era').textContent=val?'852+  ·  kolonie a diaspora':'845  ·  původní město'
  $('era').setAttribute('aria-pressed',String(val))
  $('tracing').replaceChildren()
@@ -771,7 +848,7 @@ function mechanismTime(dt){
 }
 
 const select=$('views'),atlas=$('atlas'),dialogs=[atlas,meta]
-for(const [title,first,last] of [['Elfská diaspora • od 852',210,223],['Sarindarská kolonie • od 852',startFrontier,startFrontier+13],['Brány a opevnění',startFrontier+13,startFrontier+29],['Zvedací mosty',startFrontier+29,startFrontier+41],['Uličky kolonie',startFrontier+41,210],['Zlatá čtvrť a promenáda',startGold,startFrontier],['Malá čtvrť',startAcademy,startGold],['Vnitřní čtvrť',startInner,startAcademy],['Přístavní čtvrť',startHarbour,startInner],['Východní čtvrť',startEast,startHarbour],['Celé Albireo',0,startEast]]){
+for(const [title,first,last] of [['Severní pohled a interiéry',223,232],['Elfská diaspora • od 852',210,223],['Sarindarská kolonie • od 852',startFrontier,startFrontier+13],['Brány a opevnění',startFrontier+13,startFrontier+29],['Zvedací mosty',startFrontier+29,startFrontier+41],['Uličky kolonie',startFrontier+41,210],['Zlatá čtvrť a promenáda',startGold,startFrontier],['Malá čtvrť',startAcademy,startGold],['Vnitřní čtvrť',startInner,startAcademy],['Přístavní čtvrť',startHarbour,startInner],['Východní čtvrť',startEast,startHarbour],['Celé Albireo',0,startEast]]){
  const group=document.createElement('optgroup');group.label=title
  for(let i=first;i<last;i++){let a=document.createElement('option');a.textContent=shots[i][0];a.value=String(i);group.appendChild(a)}
  select.appendChild(group)
@@ -888,11 +965,11 @@ function go(i){
  auto=false;mode='orbit';control.enabled=true;viewMoved=false;held.clear()
  place(i);text()
 }
-function stand(x,z,tx,tz){
+function stand(x,z,tx,tz,standing){
  const p=W(x,z,0),look=W(tx,tz,1)
- let y=level(p.x,p.z)
+ let y=level(p.x,p.z,standing)
  if(y<0)outer:for(let r=1;r<=180;r+=1.25)for(let k=0;k<32;k++){
-  const xx=p.x+r*Math.cos(k*.19635),zz=p.z+r*Math.sin(k*.19635);y=level(xx,zz)
+  const xx=p.x+r*Math.cos(k*.19635),zz=p.z+r*Math.sin(k*.19635);y=level(xx,zz,standing)
   if(y>=0){p.x=xx;p.z=zz;break outer}
  }
  if(y<0)return stand(...walkers[0])
@@ -922,12 +999,16 @@ function advance(dt){
   const mv=V(0,0,0).copy(v).multiplyScalar(f).addScaledVector(V(-v.z,0,v.x),r).multiplyScalar(ds*(2+cam.position.y*.026))
   control.target.add(mv);p.add(mv);control.update();need=reflect=true;return
  }
- const nn=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.34))
+ const inn=D.lodge?.inn.pos,nearInn=inn&&Math.abs(p.x-inn[0])<17&&Math.abs(p.z+inn[1])<17
+ const nn=Math.max(1,Math.ceil(Math.hypot(dx,dz)/(nearInn?.106:.34)))
+ let ground=Number.isFinite(p.y)?p.y-1.70:undefined
  for(let i=0;i<nn;i++){
-  if(level(p.x+dx/nn,p.z)>=0)p.x+=dx/nn
-  if(level(p.x,p.z+dz/nn)>=0)p.z+=dz/nn
+  let h=level(p.x+dx/nn,p.z,ground)
+  if(h>=0){p.x+=dx/nn;ground=h}
+  h=level(p.x,p.z+dz/nn,ground)
+  if(h>=0){p.z+=dz/nn;ground=h}
  }
- p.y=1.70+level(p.x,p.z);pointWalk()
+ p.y=1.70+(ground??level(p.x,p.z));pointWalk()
 }
 function fit(){
  let limit=[1060000,2350000,5800000][performanceMode]
@@ -1081,6 +1162,7 @@ window.addEventListener('keydown',e=>{
  case 'KeyB':choose(index<startHarbour||index>=startInner-1?startHarbour:index+1);break
  case 'KeyC':choose(index<startInner||index>=startAcademy-1?startInner:index+1);break
   case 'KeyU':choose(index<startAcademy||index>=startGold-1?startAcademy:index+1);break
+  case 'Digit9':choose(index<223||index>=231?223:index+1);break
   case 'Digit8':choose(index<210||index>=222?210:index+1);break
   case 'KeyO':choose(index<startFrontier||index>=209?startFrontier:index+1);break
  case 'KeyR':choose(startFrontier+29+4*((whichSpan()+1)%3));break
@@ -1199,13 +1281,15 @@ function run(now){
 }
 function startAtMarker(){
  const m=location.hash.match(/^#m(\d{1,3})$/)
- const target=m&&Number(m[1])<walkers.length?Number(m[1]):210
+ const oldYear=new URLSearchParams(location.search).get('rok')==='845'
+ const target=m&&Number(m[1])<walkers.length?Number(m[1]):oldYear?4:210
+ if((oldYear||target===223)&&showColony)era(false)
  for(const d of dialogs)if(d.open)d.close()
  savedWalk=null;held.clear()
  go(target);if(!new URLSearchParams(location.search).has('nadhled'))stand(...walkers[target]);draw()
 }
 fit();startAtMarker();window.addEventListener('hashchange',startAtMarker);$('wait').hidden=true
 window.lines=[gpu,objectCount];window.showMe=i=>{go(i);draw()}
-window.albireo={era,mechanics:()=>({showColony,gateProgress,locks,gate:atGate(),gates:[grilles.length,chains.length],targets,steps,parts:motors.map(q=>q.length),active:whichSpan(),moving:motors.map(arr=>arr.filter(p=>!p.mat.equals(p.start)).length)}),level,tradeCheck,passageCheck,shots,lengthRoad,walkers,walk:i=>{go(i);stand(...walkers[index]);draw()},get stats(){return [performanceMode,vis,...frameStats]},routePass:()=>{let faults=0;for(let i=0;i<lengthRoad;i+=.5){let p=sample(i);if(level(p.x,p.z)<0)faults++}return faults},get state(){return {soundOn,noteCount,mode,index,evening,auto,riding,trading,rideOn,distRoad,pos:cam.position.toArray(),forward:cam.getWorldDirection(V(0,0,0)).toArray(),walkable:level(cam.position.x,cam.position.z)}},check:()=>D.bridges.map(b=>{let [a,c]=b,ok=true;for(let i=0;i<=500;i++){let f=i/500;ok=ok&&(level(a[0]*(1-f)+c[0]*f,a[1]*(1-f)+c[1]*f)>=0)}return ok})}
+window.albireo={era,mechanics:()=>({showColony,gateProgress,locks,gate:atGate(),gates:[grilles.length,chains.length],targets,steps,parts:motors.map(q=>q.length),active:whichSpan(),moving:motors.map(arr=>arr.filter(p=>!p.mat.equals(p.start)).length)}),level,tradeCheck,passageCheck,shots,lengthRoad,walkers,walk:i=>{go(i);stand(...walkers[index]);draw()},get stats(){return [performanceMode,vis,...frameStats]},routePass:()=>{let faults=0;for(let i=0;i<lengthRoad;i+=.5){let p=sample(i);if(level(p.x,p.z)<0)faults++}return faults},get state(){return {soundOn,noteCount,mode,index,evening,auto,riding,trading,rideOn,distRoad,pos:cam.position.toArray(),forward:cam.getWorldDirection(V(0,0,0)).toArray(),walkable:level(cam.position.x,cam.position.z,cam.position.y-1.70)}},check:()=>D.bridges.map(b=>{let [a,c]=b,ok=true;for(let i=0;i<=500;i++){let f=i/500;ok=ok&&(level(a[0]*(1-f)+c[0]*f,a[1]*(1-f)+c[1]*f)>=0)}return ok})}
 requestAnimationFrame(run)
 })().catch(err=>{document.getElementById('wait').textContent='Pro zobrazení je potřeba aktuální Chrome nebo Edge s WebGL 2. '+err.message;console.error(err)})
